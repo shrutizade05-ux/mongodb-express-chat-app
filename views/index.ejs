@@ -9,7 +9,7 @@
 </head>
 <body>
     <h3>ALL CHATS!!</h3>
-    <form methos="GET" action="/chats/new">
+    <form method="GET" action="/chats/new">
         <button>NEW CHAT</button>
     </form>
         </br>
@@ -25,6 +25,7 @@
 
             <p>received by <i> <%= chat.to %></i></p>
             <hr />
+            <p><%= chat.created_at %></p>
         </div>
         <br><br>
 
