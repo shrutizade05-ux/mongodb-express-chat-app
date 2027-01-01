@@ -21,11 +21,15 @@
 
             <div class="msg">
                 <p><%= chat.msg %></p>
+                <form method="GET" action="/chats/<%= chat._id%>/edit">
+                    <button>EDIT</button>
+                </form>
             </div>
 
             <p>received by <i> <%= chat.to %></i></p>
             <hr />
-            <p><%= chat.created_at %></p>
+            <p><%= chat.created_at.toString().split(" ")[4] %></p>
+            <p><%= chat.created_at.toString().split(" ").slice(0,4).join(" ")%> </p>
         </div>
         <br><br>
 

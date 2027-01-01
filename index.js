@@ -34,7 +34,8 @@ app.post("/chats", (req,res)=>{
         msg:msg,
         created_at:new Date()
     });
-    newChat.save()
+    newChat
+    .save()
     .then(res => {console.log("chat was saved")})
     .catch((err) => {console.log(err);
 
@@ -48,6 +49,16 @@ app.get("/chats", async (req, res) => {
     let chats = await Chat.find();
     console.log(chats);
     res.render("index.ejs",{chats});
+});
+
+
+
+//edit route
+app.get("/chats/:id/edit", async (req,res) =>{
+    let {id} = req.params ; 
+     let chat = await Chat.findById(id);
+     
+    res.render("edit.ejs" ,{chat});
 });
 
 
